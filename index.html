@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Club de Fútbol Pachuca | Los Tuzos</title>
+<style>
+  :root{
+    --navy:#0b1f4b; --royal:#1d4ed8; --sky:#e8efff; --white:#fff;
+    --gray:#f3f5f9; --text:#1f2937; --muted:#64748b; --ok:#16a34a;
+    --radius:18px; --shadow:0 6px 20px rgba(11,31,75,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Segoe UI",Roboto,Arial,sans-serif;color:var(--text);line-height:1.6;
+    background:var(--gray) var(--fondo, none) center/cover fixed}
+  img{max-width:100%;display:block}
+  .container{width:min(1100px,92%);margin-inline:auto}
+
+  /* Encabezado */
+  header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:1.15rem}
+  .brand img{height:48px;width:auto}
+  nav a{color:#fff;text-decoration:none;margin-left:16px;font-size:.95rem;opacity:.9}
+  nav a:hover{opacity:1;text-decoration:underline}
+
+  /* Portada */
+  .hero{background:linear-gradient(135deg,rgba(11,31,75,.92),rgba(29,78,216,.85)),var(--portada,none) center/cover;
+    color:#fff;text-align:center;padding:90px 0}
+  .hero h1{font-size:clamp(2rem,5vw,3.2rem);margin-bottom:10px}
+  .hero p{max-width:640px;margin:0 auto 24px;font-size:1.1rem;opacity:.95}
+  .btn{display:inline-block;background:#fff;color:var(--navy);padding:12px 28px;border-radius:999px;
+    font-weight:700;text-decoration:none;border:none;cursor:pointer;font-size:1rem;transition:.2s}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+
+  section{padding:56px 0}
+  h2{color:var(--navy);font-size:1.8rem;margin-bottom:22px;text-align:center}
+  h2::after{content:"";display:block;width:60px;height:4px;background:var(--royal);border-radius:4px;margin:10px auto 0}
+
+  /* Tarjetas */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+  .card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:26px}
+  .card h3{color:var(--royal);margin-bottom:8px}
+  .values{list-style:none;display:grid;gap:8px}
+  .values li::before{content:"⚽ "}
+
+  /* Acordeón */
+  .accordion{max-width:800px;margin:auto;display:grid;gap:12px}
+  .acc-item{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+  .acc-btn{width:100%;background:none;border:none;text-align:left;padding:18px 22px;font-size:1.08rem;
+    font-weight:600;color:var(--navy);cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-family:inherit}
+  .acc-btn::after{content:"+";font-size:1.5rem;color:var(--royal);transition:.2s}
+  .acc-btn[aria-expanded="true"]::after{content:"–"}
+  .acc-panel{max-height:0;overflow:hidden;transition:max-height .35s ease;padding:0 22px}
+  .acc-panel p{padding-bottom:18px;color:var(--muted)}
+  .acc-panel img{border-radius:12px;margin-bottom:18px}
+
+  /* Formulario */
+  .form-card{max-width:640px;margin:auto}
+  label{display:block;font-weight:600;margin:14px 0 6px;font-size:.95rem}
+  input,select,textarea{width:100%;padding:12px 14px;border:1.5px solid #cbd5e1;border-radius:12px;
+    font:inherit;background:#fff}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--royal);box-shadow:0 0 0 3px rgba(29,78,216,.18)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:560px){.row{grid-template-columns:1fr}nav a{margin-left:10px}}
+  .submit{width:100%;margin-top:22px;background:var(--royal);color:#fff}
+  .submit:disabled{opacity:.6;cursor:wait}
+  #mensaje{display:none;margin-top:18px;background:#dcfce7;border:2px solid var(--ok);color:#166534;
+    padding:16px;border-radius:14px;text-align:center;font-weight:600;line-height:1.9}
+  #error{display:none;margin-top:18px;background:#fee2e2;border:2px solid #dc2626;color:#991b1b;
+    padding:14px;border-radius:14px;text-align:center}
+
+  footer{background:var(--navy);color:#cbd5e1;text-align:center;padding:26px 0;font-size:.9rem}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="brand">
+      <img id="logo" alt="" src="" onerror="this.style.display='none'">
+      <span>CF Pachuca · Los Tuzos</span>
+    </div>
+    <nav>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#areas">Áreas</a>
+      <a href="#agenda">Agenda</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero" id="hero">
+  <div class="container">
+    <h1>Club de Fútbol Pachuca</h1>
+    <p>Tradición, formación de talento y pasión por el fútbol desde 1892. ¡Vive la experiencia Tuza!</p>
+    <a class="btn" href="#agenda">Agenda tu visita</a>
+  </div>
+</div>
+
+<section id="nosotros">
+  <div class="container">
+    <h2>Conoce al club</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>¿Quiénes somos?</h3>
+        <p>Club de fútbol profesional de Pachuca, Hidalgo, fundado en 1892 y considerado uno de los clubes más antiguos del fútbol mexicano. Conocido como "Los Tuzos", une tradición, formación de talento y pasión por el deporte.</p>
+      </div>
+      <div class="card">
+        <h3>Misión</h3>
+        <p>Competir al más alto nivel y formar talento deportivo, promoviendo valores y una conexión cercana con la afición y la comunidad.</p>
+      </div>
+      <div class="card">
+        <h3>Visión</h3>
+        <p>Ser un referente del fútbol en México y Latinoamérica por nuestros resultados, nuestra formación de jugadores y nuestro compromiso social.</p>
+      </div>
+      <div class="card">
+        <h3>Valores</h3>
+        <ul class="values">
+          <li>Disciplina</li><li>Trabajo en equipo</li><li>Respeto</li>
+          <li>Pasión</li><li>Compromiso</li><li>Juego limpio e inclusión</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="areas">
+  <div class="container">
+    <h2>Áreas del club</h2>
+    <div class="accordion" id="accordion"></div>
+  </div>
+</section>
+
+<section id="agenda">
+  <div class="container">
+    <h2>Agenda tu visita o registro</h2>
+    <div class="card form-card">
+      <form id="formulario" novalidate>
+        <label for="nombre">Nombre completo</label>
+        <input id="nombre" name="nombre" type="text" required>
+
+        <div class="row">
+          <div>
+            <label for="telefono">Teléfono</label>
+            <input id="telefono" name="telefono" type="tel" pattern="[0-9 +()-]{8,15}" required>
+          </div>
+          <div>
+            <label for="correo">Correo electrónico</label>
+            <input id="correo" name="correo" type="email" required>
+          </div>
+        </div>
+
+        <div class="row">
+          <div>
+            <label for="sexo">Sexo</label>
+            <select id="sexo" name="sexo" required>
+              <option value="">Selecciona…</option>
+              <option>Femenino</option><option>Masculino</option><option>Otro</option>
+            </select>
+          </div>
+          <div>
+            <label for="area">Área de interés</label>
+            <select id="area" name="area" required>
+              <option value="">Selecciona…</option>
+              <option>Visita al estadio</option>
+              <option>Prueba en la academia</option>
+              <option>Pachuca Femenil</option>
+              <option>Información general</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row">
+          <div>
+            <label for="fecha">Fecha</label>
+            <input id="fecha" name="fecha" type="date" required>
+          </div>
+          <div>
+            <label for="hora">Hora</label>
+            <input id="hora" name="hora" type="time" required>
+          </div>
+        </div>
+
+        <label for="comentarios">Comentarios adicionales</label>
+        <textarea id="comentarios" name="comentarios" rows="4"></textarea>
+
+        <button class="btn submit" id="enviar" type="submit">Agendar</button>
+
+        <div id="mensaje">
+          👍 ¡Gracias, tu registro ha sido agendado!<br>
+          ⏳ Redirigiendo al inicio...<br>
+          🎉 Te contactaremos pronto. ¡Vamos Tuzos!
+        </div>
+        <div id="error">❌ No se pudo enviar. Revisa tu conexión e inténtalo de nuevo.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">© 2026 Club de Fútbol Pachuca · Proyecto web escolar</div>
+</footer>
+
+<script>
+/* ============ CONFIGURACIÓN ============ */
+// Pega aquí la URL de tu Apps Script publicado como aplicación web (termina en /exec)
+const URL_APPS_SCRIPT = "PEGA_AQUI_LA_URL_DE_TU_APPS_SCRIPT";
+
+// Imágenes: sube las tuyas al repositorio y pon aquí la ruta o la URL.
+// Si dejas una vacía, la página se ve bien igual (usa colores sólidos).
+const IMAGENES = {
+  logo:      "img/logo.png",      // escudo / logo del club (encabezado)
+  portada:   "img/portada.jpg",   // foto principal (estadio, equipo)
+  fondo:     "",                  // fondo opcional de toda la página
+  acordeon:  ""                   // imagen dentro del acordeón "Primer Equipo"
+};
+
+/* ============ ÁREAS (acordeón) ============ */
+const AREAS = [
+  {emoji:"⚽", titulo:"Primer Equipo",
+   texto:"Plantel profesional varonil que compite en la Liga MX y en torneos internacionales.",
+   imagen:IMAGENES.acordeon},
+  {emoji:"👩", titulo:"Pachuca Femenil",
+   texto:"Equipo profesional femenil que impulsa el desarrollo del fútbol de mujeres con talento, constancia y espíritu competitivo."},
+  {emoji:"🧒", titulo:"Fuerzas Básicas y Academia",
+   texto:"Formación de jóvenes talentos en categorías infantiles y juveniles, con entrenamiento deportivo, educación y valores."},
+  {emoji:"🏟️", titulo:"Estadio y Experiencia Tuza",
+   texto:"Visitas guiadas, historia del club, museo, eventos y actividades para la afición y las familias."}
+];
+
+/* ============ IMÁGENES ============ */
+const css = document.documentElement.style;
+if (IMAGENES.logo) document.getElementById("logo").src = IMAGENES.logo;
+if (IMAGENES.portada) css.setProperty("--portada", `url("${IMAGENES.portada}")`);
+if (IMAGENES.fondo)   css.setProperty("--fondo",   `url("${IMAGENES.fondo}")`);
+
+/* ============ ACORDEÓN ============ */
+const acc = document.getElementById("accordion");
+AREAS.forEach((a, i) => {
+  const item = document.createElement("div");
+  item.className = "acc-item";
+  item.innerHTML = `
+    <button class="acc-btn" aria-expanded="false" aria-controls="p${i}">${a.emoji} ${a.titulo}</button>
+    <div class="acc-panel" id="p${i}">
+      ${a.imagen ? `<img src="${a.imagen}" alt="${a.titulo}" onerror="this.remove()">` : ""}
+      <p>${a.texto}</p>
+    </div>`;
+  acc.appendChild(item);
+});
+acc.addEventListener("click", e => {
+  const btn = e.target.closest(".acc-btn");
+  if (!btn) return;
+  const panel = document.getElementById(btn.getAttribute("aria-controls"));
+  const abierto = btn.getAttribute("aria-expanded") === "true";
+  // cierra los demás
+  acc.querySelectorAll(".acc-btn").forEach(b => {
+    b.setAttribute("aria-expanded", "false");
+    document.getElementById(b.getAttribute("aria-controls")).style.maxHeight = null;
+  });
+  if (!abierto) {
+    btn.setAttribute("aria-expanded", "true");
+    panel.style.maxHeight = panel.scrollHeight + "px";
+  }
+});
+
+/* ============ FORMULARIO ============ */
+const form = document.getElementById("formulario");
+const msg = document.getElementById("mensaje");
+const err = document.getElementById("error");
+const btnEnviar = document.getElementById("enviar");
+
+// No permitir fechas pasadas
+document.getElementById("fecha").min = new Date().toISOString().split("T")[0];
+
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  err.style.display = "none";
+  if (!form.checkValidity()) { form.reportValidity(); return; }
+
+  btnEnviar.disabled = true;
+  btnEnviar.textContent = "Enviando…";
+
+  try {
+    await fetch(URL_APPS_SCRIPT, {
+      method: "POST",
+      mode: "no-cors", // Apps Script no devuelve cabeceras CORS
+      headers: {"Content-Type": "application/x-www-form-urlencoded"},
+      body: new URLSearchParams(new FormData(form)).toString()
+    });
+
+    msg.style.display = "block";
+    form.reset();
+    window.scrollTo({top: 0, behavior: "smooth"});
+    setTimeout(() => { msg.style.display = "none"; }, 5000);
+  } catch (_) {
+    err.style.display = "block";
+  } finally {
+    btnEnviar.disabled = false;
+    btnEnviar.textContent = "Agendar";
+  }
+});
+</script>
+</body>
+</html>
